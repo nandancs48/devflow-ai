@@ -19,7 +19,9 @@ export default function Providers({
       new QueryClient({
         defaultOptions: {
           queries: {
-            staleTime: 30000,
+            staleTime: 60000,
+            refetchOnWindowFocus: false,
+            refetchOnReconnect: false,
             retry: (failureCount, error) => {
               if (error?.response?.status === 401 || error?.response?.status === 403) {
                 return false;
