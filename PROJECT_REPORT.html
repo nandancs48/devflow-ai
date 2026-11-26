@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Project Report - DevFlow AI</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 1in;
+    }
+    @media print {
+      body {
+        font-family: "Times New Roman", Times, serif;
+        font-size: 12pt;
+        line-height: 1.5;
+        color: #000;
+        background: #fff;
+      }
+      .page-break {
+        page-break-before: always;
+        break-before: page;
+      }
+      .no-print {
+        display: none;
+      }
+    }
+    body {
+      font-family: "Times New Roman", Times, serif;
+      font-size: 12pt;
+      line-height: 1.5;
+      color: #111;
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 40px 24px;
+    }
+    h1, h2, h3, h4 {
+      font-family: "Times New Roman", Times, serif;
+      font-weight: bold;
+      color: #000;
+    }
+    h1 {
+      font-size: 16pt;
+      border-bottom: 2px solid #222;
+      padding-bottom: 4px;
+      margin-top: 32px;
+      margin-bottom: 14px;
+      text-transform: uppercase;
+    }
+    h2 {
+      font-size: 14pt;
+      border-bottom: 1px solid #444;
+      padding-bottom: 3px;
+      margin-top: 26px;
+      margin-bottom: 10px;
+    }
+    h3 {
+      font-size: 13pt;
+      margin-top: 18px;
+      margin-bottom: 6px;
+    }
+    h4 {
+      font-size: 12pt;
+      font-weight: bold;
+      margin-top: 14px;
+      margin-bottom: 4px;
+    }
+    p, li {
+      font-size: 12pt;
+      line-height: 1.5;
+      text-align: justify;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0;
+      font-size: 11pt;
+    }
+    th, td {
+      border: 1px solid #444;
+      padding: 6px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background-color: #f2f2f2;
+      font-weight: bold;
+    }
+    .cover-page {
+      text-align: center;
+      min-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+    .cover-inst {
+      font-size: 16pt;
+      font-weight: bold;
+      letter-spacing: 0.5px;
+      margin-bottom: 4px;
+    }
+    .cover-dept {
+      font-size: 14pt;
+      margin-bottom: 36px;
+    }
+    .cover-title {
+      font-size: 21pt;
+      font-weight: bold;
+      margin: 18px 0;
+      text-transform: uppercase;
+      line-height: 1.3;
+    }
+    .cover-subtitle {
+      font-size: 12pt;
+      margin-bottom: 24px;
+    }
+    .cover-course {
+      font-size: 13pt;
+      font-weight: bold;
+      margin-bottom: 26px;
+    }
+    .caption {
+      font-style: italic;
+      font-size: 11pt;
+      text-align: center;
+      margin: 6px 0 16px 0;
+    }
+    pre, code {
+      font-family: "Courier New", Courier, monospace;
+      font-size: 10pt;
+      background: #f7f7f7;
+      padding: 2px 4px;
+    }
+    pre {
+      padding: 10px;
+      border: 1px solid #ccc;
+      overflow-x: auto;
+      line-height: 1.3;
+      white-space: pre-wrap;
+    }
+    .action-bar {
+      position: sticky;
+      top: 10px;
+      background: #2563eb;
+      color: white;
+      padding: 12px 20px;
+      border-radius: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 30px;
+      box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+    }
+    .action-btn {
+      background: white;
+      color: #2563eb;
+      border: none;
+      font-weight: bold;
+      padding: 8px 16px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .action-btn:hover {
+      background: #f0f0f0;
+    }
+  </style>
+</head>
+<body>
+
+<div class="action-bar no-print">
+  <div><strong>DevFlow AI Project Report (Academic Format)</strong> — All Template Subsections Included</div>
+  <button class="action-btn" onclick="window.print()">Print / Save as PDF (Ctrl + P)</button>
+</div>
+
+<!-- ================= COVER PAGE ================= -->
+<div class="cover-page">
+  <div class="cover-inst">NATIONAL INSTITUTE OF TECHNOLOGY, WARANGAL</div>
+  <div class="cover-dept">Department of Computer Science and Engineering</div>
+
+  <div style="font-size: 16pt; font-weight: bold; letter-spacing: 1px; margin-top: 24px;">PROJECT REPORT</div>
+  <div class="cover-title">DevFlow AI - Autonomous Developer Collaboration Platform</div>
+
+  <div class="cover-subtitle">Submitted in partial fulfilment of the Final Evaluation of the course</div>
+  <div class="cover-course">CS1303 - Full Stack Development</div>
+
+  <table style="max-width: 680px; margin-top: 24px;">
+    <tr><th style="width: 35%;">Field</th><th>Details</th></tr>
+    <tr><td><strong>Project title</strong></td><td>DevFlow AI - Autonomous Developer Collaboration Platform</td></tr>
+    <tr><td><strong>Project type</strong></td><td>Individual</td></tr>
+    <tr><td><strong>Student name & roll no.</strong></td><td>Nandan Kumar Saw - 24CSB0B48</td></tr>
+    <tr><td><strong>Team lead</strong></td><td>Nandan Kumar Saw - 24CSB0B48</td></tr>
+    <tr><td><strong>Course instructor / guide</strong></td><td>Prof. A Sudarshan Chakravarthy, Assistant Professor Gr-I</td></tr>
+    <tr><td><strong>Department</strong></td><td>Computer Science and Engineering</td></tr>
+    <tr><td><strong>Academic year / semester</strong></td><td>2026-2027 / Semester V</td></tr>
+    <tr><td><strong>Date of submission</strong></td><td>26/11/2026</td></tr>
+    <tr><td><strong>GitHub repository</strong></td><td>https://github.com/nandancs48/devflow-ai</td></tr>
+    <tr><td><strong>Live deployment (if any)</strong></td><td>http://localhost:3000</td></tr>
+    <tr><td><strong>Demo video</strong></td><td>[Demo Video URL]</td></tr>
+  </table>
+</div>
+
+<div class="page-break"></div>
+
+<!-- ================= CERTIFICATE & ACKNOWLEDGEMENT ================= -->
+<h2>Certificate</h2>
+<p>
+This is to certify that the project report titled <strong>"DevFlow AI - Autonomous Developer Collaboration Platform"</strong> is a bonafide record of the work carried out by <strong>Nandan Kumar Saw - 24CSB0B48.</strong> in the Department of Computer Science and Engineering, National Institute of Technology, Warangal, during the academic year <strong>2026-2027</strong>, as part of the final evaluation of the course <strong>CS1303 - Full Stack Development</strong>.
+</p>
+
+<br><br><br>
+<table>
+  <tr>
+    <th style="width: 50%; text-align: center;">Course Instructor</th>
+    <th style="width: 50%; text-align: center;">Head of Department</th>
+  </tr>
+  <tr>
+    <td style="height: 65px; vertical-align: bottom; text-align: center;">
+      <strong>[Name and Signature]</strong><br>Department of CSE, NIT Warangal
+    </td>
+    <td style="height: 65px; vertical-align: bottom; text-align: center;">
+      <strong>[Name and Signature]</strong><br>Department of CSE, NIT Warangal
+    </td>
+  </tr>
+</table>
+
+<p><strong>Date:</strong>  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <strong>Place:</strong> Warangal</p>
+
+<br>
+<h2>Acknowledgement</h2>
+<p>
+I express my sincere gratitude to my course instructor, <strong>Prof. A Sudarshan Chakravarthy</strong>, for their continuous guidance, invaluable technical insights, and encouragement throughout the duration of the CS1303 Full Stack Development course. I also extend my appreciation to the laboratory staff and teaching assistants of the Department of Computer Science and Engineering, National Institute of Technology, Warangal, for providing the necessary computational infrastructure and support. Finally, I thank my peers and mentors for their critical feedback, review discussions, and encouragement throughout the development of this platform.
+</p>
+
+<div class="page-break"></div>
+
+<!-- ================= ABSTRACT & TOC ================= -->
+<h2>Abstract</h2>
+<p>
+Modern software engineering teams face severe productivity bottlenecks caused by fragmented workflows across disconnected tools for task tracking, team communication, version control, and code debugging. This project presents <strong>DevFlow AI</strong>, an autonomous, unified developer collaboration platform that bridges the gap between project management, real-time communication, and artificial intelligence. DevFlow AI was developed using <strong>Next.js 16 (React 19)</strong> with <strong>Tailwind CSS v4</strong> for the frontend, <strong>Node.js</strong> and <strong>Express</strong> with <strong>Socket.io</strong> for the backend, and <strong>PostgreSQL 16</strong> managed via <strong>Prisma ORM</strong> for persistent relational storage. The platform features an interactive 4-column Jira-style Kanban board with fluid drag-and-drop powered by <code>@dnd-kit</code>, real-time multi-tenant chat rooms with live typing indicators and presence tracking, an analytics dashboard rendering velocity and completion distributions using <strong>Recharts</strong>, and direct <strong>GitHub</strong> repository activity monitoring. Central to the platform is the <strong>Gemini 2.5 Flash AI Center</strong>, which enables automated feature-to-task decomposition with 1-click Kanban import, intelligent stack trace and error log debugging with root cause analysis, automated meeting/standup summarization, and agile sprint roadmapping. The system was verified through end-to-end integration and API test suites and containerized via Docker and Docker Compose for production deployment.
+</p>
+<p><strong>Keywords:</strong> Next.js, Node.js, Express, Socket.io, PostgreSQL, Prisma ORM, Google Gemini AI, Kanban, Real-Time Systems, Full Stack Development.</p>
+
+<br>
+<h2>Table of Contents</h2>
+<ol>
+  <li><strong> Introduction</strong>
+    <ul>
+      <li>1.1 Background and Motivation</li>
+      <li>1.2 Problem Statement</li>
+      <li>1.3 Objectives</li>
+      <li>1.4 Scope and Limitations</li>
+      <li>1.5 Existing Systems / Similar Websites</li>
+      <li>1.6 Target Users</li>
+      <li>1.7 Report Organization</li>
+    </ul>
+  </li>
+  <li><strong> Requirements and Technology Stack</strong>
+    <ul>
+      <li>2.1 Functional Requirements</li>
+      <li>2.2 Non-Functional Requirements</li>
+      <li>2.3 Technology Stack</li>
+      <li>2.4 Development Environment and Tools</li>
+    </ul>
+  </li>
+  <li><strong> System Design</strong>
+    <ul>
+      <li>3.1 System Architecture</li>
+      <li>3.2 Frontend Design</li>
+      <li>3.3 Database Design</li>
+      <li>3.4 API Design</li>
+      <li>3.5 UI Design / Wireframes</li>
+      <li>3.6 Security and Validation Design</li>
+    </ul>
+  </li>
+  <li><strong> Implementation</strong>
+    <ul>
+      <li>4.1 Project Structure</li>
+      <li>4.2 Frontend Implementation</li>
+      <li>4.3 Backend Implementation</li>
+      <li>4.4 Database Implementation</li>
+      <li>4.5 Authentication and Authorisation</li>
+      <li>4.6 Version Control and Deployment</li>
+      <li>4.7 Use of AI Tools and External Help</li>
+      <li>4.8 Challenges Faced and Solutions</li>
+    </ul>
+  </li>
+  <li><strong> Testing and Results</strong>
+    <ul>
+      <li>5.1 Testing Approach</li>
+      <li>5.2 Test Cases</li>
+      <li>5.3 API Testing Evidence</li>
+      <li>5.4 Screenshots of the Application</li>
+      <li>5.5 Results and Discussion</li>
+      <li>5.6 Known Issues</li>
+    </ul>
+  </li>
+  <li><strong> Team Contribution [Individual Project]</strong>
+    <ul>
+      <li>6.1 Team Details / Student Information</li>
+      <li>6.2 Individual Contributions</li>
+      <li>6.3 Collaboration Approach</li>
+      <li>6.4 Team Declaration</li>
+    </ul>
+  </li>
+  <li><strong> Conclusion and Future Scope</strong>
+    <ul>
+      <li>7.1 Conclusion</li>
+      <li>7.2 Learning Outcomes</li>
+      <li>7.3 Future Scope</li>
+    </ul>
+  </li>
+  <li><strong> References</strong></li>
+  <li><strong> Appendices</strong></li>
+</ol>
+
+<div class="page-break"></div>
+
+<!-- ================= CHAPTER 1: 7 SUBSECTIONS ================= -->
+<h1>1. Introduction</h1>
+
+<h3>1.1 Background and Motivation</h3>
+<p>
+In modern software engineering, developer productivity is heavily impaired by cognitive fragmentation. The standard engineering workflow requires switching continuously across multiple specialized platforms: issue trackers like Jira or Linear for backlog grooming, communication hubs like Slack or Microsoft Teams for coordination, code hosting services like GitHub for repository tracking, and external artificial intelligence interfaces like ChatGPT for code explanations.
+</p>
+<p>
+Studies in human-computer interaction reveal that context switching imposes a 20 to 30-minute cognitive penalty before a developer regains deep focus. Decisions agreed upon during instant messaging threads are frequently forgotten because converting a conversation into a structured task ticket requires navigating away, filling extensive forms, and tagging assignees. Similarly, when developers encounter cryptic stack traces or runtime failures, they must copy logs into separate chatbot windows without having contextual awareness of the project’s codebase or current sprint. The motivation behind <strong>DevFlow AI</strong> is to build an autonomous, cohesive developer workspace that brings together project management, real-time team messaging, repository visibility, and artificial intelligence into a single unified dashboard. By embedding Google Gemini 2.5 Flash directly into the task lifecycle, requirements can be autonomously decomposed into prioritized tickets and imported into a Kanban board with a single click, drastically accelerating the path from ideation to code execution.
+</p>
+
+<h3>1.2 Problem Statement</h3>
+<p>
+Software development teams face significant friction and productivity loss due to tool sprawl across disjointed platforms (Jira, Slack, GitHub, Notion). Engineers waste valuable hours context-switching, manually transcribing discussion points into ticket backlogs, and manually planning sprint roadmaps. Existing project management suites lack native, bidirectional AI integration capable of turning high-level feature requirements into database-persisted tasks or diagnosing errors in place. DevFlow AI solves this by unifying real-time communication, Kanban task tracking, code visibility, and generative AI into an integrated, multi-tenant engineering platform.
+</p>
+
+<h3>1.3 Objectives</h3>
+<p>The primary measurable objectives of this project are:</p>
+<ul>
+  <li><strong>To design and develop</strong> an enterprise-grade developer collaboration platform unifying project tracking, messaging, and AI capabilities.</li>
+  <li><strong>To implement secure user authentication and authorization</strong> using JSON Web Tokens (JWT), Bcrypt password hashing, and Role-Based Access Control (RBAC) across workspaces.</li>
+  <li><strong>To engineer a real-time event mesh</strong> using WebSockets (Socket.io) supporting live chat broadcasting, workspace room isolation, and typing presence indicators.</li>
+  <li><strong>To provide a dynamic Jira-style Kanban board</strong> with fluid drag-and-drop state manipulation powered by <code>@dnd-kit</code> across multi-stage workflows (<code>TODO</code>, <code>IN_PROGRESS</code>, <code>TESTING</code>, <code>DONE</code>).</li>
+  <li><strong>To integrate Google Gemini 2.5 Flash AI</strong> for autonomous feature task decomposition, 1-click database task import, stack trace debugging, meeting summarization, and sprint roadmap planning.</li>
+  <li><strong>To architect a scalable relational database</strong> using PostgreSQL and Prisma ORM supporting multi-tenancy, cascade deletions, and referential integrity.</li>
+  <li><strong>To containerize and orchestrate</strong> the full application stack using Docker and Docker Compose for reproducible production deployment.</li>
+</ul>
+
+<h3>1.4 Scope and Limitations</h3>
+<table>
+  <tr><th style="width: 50%;">In Scope (Implemented Features)</th><th style="width: 50%;">Out of Scope (Future Work)</th></tr>
+  <tr>
+    <td>
+      • User registration, login, JWT session persistence, profile management<br>
+      • Multi-tenant workspace creation, member invitations, and role management<br>
+      • Project creation, deadline assignment, and workspace association<br>
+      • Interactive 4-column Kanban board with real-time drag-and-drop (`@dnd-kit`)<br>
+      • Socket.io real-time chat with room isolation and typing indicators<br>
+      • Notification engine for assignment, due dates, and workspace alerts<br>
+      • Gemini 2.5 Flash AI Center: Task generation, bug analysis, meeting summaries, sprint plans<br>
+      • 1-click AI task importing directly into PostgreSQL Kanban database<br>
+      • GitHub public repository explorer (recent commits, issues, branches)<br>
+      • Dashboard analytics with Recharts for task velocity and distribution<br>
+      • Multi-container Docker Compose setup for PostgreSQL, API, and Frontend
+    </td>
+    <td>
+      • Direct payment gateway integration (Stripe / Razorpay)<br>
+      • Native mobile application (iOS/Android native binaries)<br>
+      • Voice and video calling mesh (WebRTC)<br>
+      • Bidirectional GitHub webhooks for automatic PR merge trigger<br>
+      • AI model fine-tuning on proprietary private company repositories<br>
+      • Third-party OAuth providers (Google / GitHub SSO)<br>
+      • Full-text search engine across chat history (Elasticsearch)
+    </td>
+  </tr>
+</table>
+
+<h3>1.5 Existing Systems / Similar Websites</h3>
+<table>
+  <tr>
+    <th style="width: 25%;">Existing System</th>
+    <th style="width: 35%;">Key Features</th>
+    <th style="width: 40%;">Gap Addressed by This Project</th>
+  </tr>
+  <tr>
+    <td><strong>Jira (Atlassian)</strong></td>
+    <td>Enterprise issue tracking, agile workflows, extensive reporting.</td>
+    <td>Complex setup, high pricing, slow UI, no native conversational chat, AI features gated behind expensive add-ons with no direct code debugging.</td>
+  </tr>
+  <tr>
+    <td><strong>Slack (Salesforce)</strong></td>
+    <td>Team messaging, channels, direct messages, rich bot integrations.</td>
+    <td>Purely communication-focused; lacks native Kanban boards or project management without third-party app installations; lacks built-in code debugging.</td>
+  </tr>
+  <tr>
+    <td><strong>Linear</strong></td>
+    <td>Fast developer issue tracking, modern keyboard shortcuts, minimal UI.</td>
+    <td>Lacks a real-time team communication layer, lacks built-in meeting summarizer, and lacks embedded stack trace analyzer with code-fix generation.</td>
+  </tr>
+  <tr>
+    <td><strong>DevFlow AI (This Project)</strong></td>
+    <td><strong>Unified workspace combining Kanban, Socket.io chat, GitHub visibility, and Gemini 2.5 Flash AI.</strong></td>
+    <td><strong>Closes the fragmentation gap: one interface where discussions become tasks, features are broken down by AI in 1 click, and runtime errors are diagnosed in-place.</strong></td>
+  </tr>
+</table>
+
+<h3>1.6 Target Users</h3>
+<ul>
+  <li><strong>Software Developers:</strong> Move tickets on Kanban, chat with teammates, paste stack traces for instant fixes, and inspect commits without leaving the platform.</li>
+  <li><strong>Technical Leads / Scrum Masters:</strong> Decompose feature specs into prioritized tasks with Gemini AI, generate sprint plans, and track team velocity.</li>
+  <li><strong>Product Managers:</strong> Convert meeting notes into summaries and action items, assign priorities, and track milestones.</li>
+  <li><strong>Workspace Administrators:</strong> Manage organizational workspaces, invite members, and configure platform settings.</li>
+</ul>
+
+<h3>1.7 Report Organization</h3>
+<p>
+This project report is organized into seven subsequent chapters: Chapter 2 defines the complete functional and non-functional requirements alongside the full-stack technology matrix and development environment. Chapter 3 covers the system design, encompassing the multi-tier architecture, frontend component hierarchy, database schema, REST API contracts, wireframes, and security design. Chapter 4 provides in-depth implementation specifics for both frontend and backend modules, highlighting key code snippets, version control, AI utilization, and solved technical challenges. Chapter 5 details the testing approach, comprehensive test case execution results, API verification evidence, application screenshots, and objective evaluations. Chapter 6 details individual project execution and ownership declarations. Finally, Chapter 7 concludes the report with key educational learning outcomes and actionable future scope.
+</p>
+
+<div class="page-break"></div>
+
+<!-- ================= CHAPTER 2: 4 SUBSECTIONS ================= -->
+<h1>2. Requirements and Technology Stack</h1>
+
+<h3>2.1 Functional Requirements</h3>
+<table>
+  <tr><th style="width: 10%;">ID</th><th style="width: 45%;">Requirement</th><th style="width: 25%;">User Role</th><th style="width: 20%;">Priority</th></tr>
+  <tr><td><strong>FR1</strong></td><td>User Registration & Authentication (Sign up, login with JWT generation, password encryption)</td><td>Visitor / Member</td><td>High</td></tr>
+  <tr><td><strong>FR2</strong></td><td>Workspace Management (Create workspace, edit metadata, invite members, assign roles)</td><td>Authenticated User</td><td>High</td></tr>
+  <tr><td><strong>FR3</strong></td><td>Project Lifecycle Management (Create project linked to workspace, set deadlines, track status)</td><td>Workspace Member</td><td>High</td></tr>
+  <tr><td><strong>FR4</strong></td><td>Kanban Task Board (Create, view, update, delete tasks; drag-and-drop between To Do, In Progress, Testing, Completed)</td><td>Workspace Member</td><td>High</td></tr>
+  <tr><td><strong>FR5</strong></td><td>Real-Time Team Chat (WebSocket chat channels scoped by workspace with live message broadcast)</td><td>Workspace Member</td><td>High</td></tr>
+  <tr><td><strong>FR6</strong></td><td>Ephemeral Presence & Typing Indicator (Broadcast active user typing indicators and socket status)</td><td>Workspace Member</td><td>Medium</td></tr>
+  <tr><td><strong>FR7</strong></td><td>AI Feature Task Generator (Decompose text feature prompt into structured JSON tasks with priorities)</td><td>Lead / Developer</td><td>High</td></tr>
+  <tr><td><strong>FR8</strong></td><td>1-Click AI Task Importer (Batch persist selected AI-generated tasks directly into the project database)</td><td>Lead / Developer</td><td>High</td></tr>
+  <tr><td><strong>FR9</strong></td><td>AI Stack Trace & Bug Analyzer (Analyze error logs and code snippets to generate root cause and fixes)</td><td>Developer</td><td>High</td></tr>
+  <tr><td><strong>FR10</strong></td><td>AI Sprint Planner & Meeting Summarizer (Synthesize meeting notes into decisions; generate multi-week sprint plans)</td><td>Tech Lead / PM</td><td>Medium</td></tr>
+  <tr><td><strong>FR11</strong></td><td>Analytics & Productivity Dashboard (Visualize completion rates, task status distributions, priority charts)</td><td>Workspace Member</td><td>Medium</td></tr>
+  <tr><td><strong>FR12</strong></td><td>GitHub Integration (Fetch public repository branches, recent commit logs, and active issues)</td><td>Developer</td><td>Medium</td></tr>
+  <tr><td><strong>FR13</strong></td><td>Notification Engine (Alert users upon task assignment, approaching 24-hour deadlines, and invitations)</td><td>Workspace Member</td><td>Medium</td></tr>
+</table>
+
+<h3>2.2 Non-Functional Requirements</h3>
+<ul>
+  <li><strong>Responsiveness:</strong> Fluid grid and flexbox layouts implemented via Tailwind CSS v4 to guarantee high usability across desktops, tablets, and smartphones.</li>
+  <li><strong>Accessibility (WCAG AA):</strong> Semantic HTML elements, accessible form labels, high contrast color palettes, and ARIA drag-and-drop handles for keyboard and assistive technologies.</li>
+  <li><strong>Performance:</strong> Sub-second page rendering using Next.js App Router; sub-100ms real-time event propagation via Socket.io; server-state caching via <code>@tanstack/react-query</code>.</li>
+  <li><strong>Security:</strong> Passwords encrypted using <code>bcrypt</code> with 10 salt rounds; stateless authentication via JSON Web Tokens; parameterized SQL execution through Prisma ORM to prevent SQL injection; environment variables secured in <code>.env</code>.</li>
+  <li><strong>Maintainability & Usability:</strong> Decoupled multi-tier directory structure, clean component modularity, dark-themed developer aesthetic, and non-blocking toast notifications.</li>
+</ul>
+
+<h3>2.3 Technology Stack</h3>
+<table>
+  <tr><th style="width: 20%;">Layer</th><th style="width: 30%;">Technology / Library</th><th style="width: 15%;">Version</th><th style="width: 35%;">Why It Was Chosen</th></tr>
+  <tr><td><strong>Frontend</strong></td><td>Next.js (App Router), React, Tailwind CSS</td><td>16.2.9 / 19.2.4 / 4.0</td><td>Fast server rendering, Turbopack bundling, modern React 19 concurrency, and utility-first styling.</td></tr>
+  <tr><td><strong>State & UI</strong></td><td>`@tanstack/react-query`, `@dnd-kit`, Recharts</td><td>5.101 / 6.3 / 3.9</td><td>Server-state caching, accessible drag-and-drop for Kanban, and interactive SVG analytics.</td></tr>
+  <tr><td><strong>Backend</strong></td><td>Node.js, Express</td><td>20+ / 4.21.2</td><td>Asynchronous, non-blocking I/O runtime optimal for concurrent API and WebSocket connections.</td></tr>
+  <tr><td><strong>Database</strong></td><td>PostgreSQL, Prisma ORM</td><td>16.0 / 6.16.2</td><td>ACID-compliant relational database with declarative schema modeling and type-safe data access.</td></tr>
+  <tr><td><strong>Authentication</strong></td><td>`jsonwebtoken`, `bcrypt`</td><td>9.0.3 / 6.0.0</td><td>Stateless token-based authorization and cryptographically secure one-way password hashing.</td></tr>
+  <tr><td><strong>Real-Time Mesh</strong></td><td>Socket.io / Socket.io-client</td><td>4.8.3</td><td>Low-latency bidirectional WebSocket communication with room multiplexing and automatic reconnect.</td></tr>
+  <tr><td><strong>AI Engine</strong></td><td>Google Gemini 2.5 Flash (`@google/genai`)</td><td>2.10.0</td><td>Sub-second LLM reasoning latency, cost efficiency, and structured JSON output generation.</td></tr>
+  <tr><td><strong>API Testing</strong></td><td>Postman, cURL, Node test scripts</td><td>Latest</td><td>Automated request verification, endpoint assertion, and regression testing.</td></tr>
+  <tr><td><strong>Version Control</strong></td><td>Git and GitHub</td><td>Latest</td><td>Distributed version control, branch isolation, and code change history.</td></tr>
+  <tr><td><strong>Deployment</strong></td><td>Docker, Docker Compose, AWS-ready</td><td>3.8 Spec</td><td>Isolated multi-container orchestration replicating production environments locally and on AWS.</td></tr>
+  <tr><td><strong>Other Tools</strong></td><td>`dotenv`, `axios`, `lucide-react`, `react-hot-toast`</td><td>Latest</td><td>Environment management, HTTP client, modern icons, and user toast notifications.</td></tr>
+</table>
+
+<h3>2.4 Development Environment and Tools</h3>
+<p>
+The application was developed and tested within the following standardized engineering environment:
+</p>
+<ul>
+  <li><strong>Operating System:</strong> Windows 11 Professional (x64 architecture).</li>
+  <li><strong>Node.js Version:</strong> Node.js v24.16.0 with npm v10.x package manager.</li>
+  <li><strong>Code Editor:</strong> Visual Studio Code equipped with ESLint, Tailwind CSS IntelliSense, and Prisma Language Server extensions.</li>
+  <li><strong>Browsers Used for Testing:</strong> Google Chrome (v131+), Mozilla Firefox (v132+), and Microsoft Edge (Chromium).</li>
+</ul>
+
+<div class="page-break"></div>
+
+<!-- ================= CHAPTER 3: 6 SUBSECTIONS ================= -->
+<h1>3. System Design</h1>
+
+<h3>3.1 System Architecture</h3>
+<pre>
++-----------------------------------------------------------------------------------+
+|                              CLIENT BROWSER (User)                                |
+|   Next.js 16 (React 19) | Tailwind CSS v4 | TanStack Query | @dnd-kit | Socket.io |
++-----------------------------------------+-----------------------------------------+
+                                          |
+             HTTP / REST Calls (JSON)     |     Bidirectional WebSocket (Socket.io)
+                                          v
++-----------------------------------------------------------------------------------+
+|                            APPLICATION SERVER (Node.js)                           |
+|                      Express 4.21 REST API & Socket.io 4.8                        |
+|   +---------------------+   +-----------------------+   +---------------------+   |
+|   |   Auth Middleware   |   |  Resource Controllers |   |  Socket Event Mesh  |   |
+|   |  (JWT & Bcrypt)     |   | (Task/Proj/Workspace) |   | (Rooms & Presence)  |   |
+|   +----------+----------+   +-----------+-----------+   +----------+----------+   |
++--------------|--------------------------|--------------------------|--------------+
+               |                          |                          |
+               |                          v                          |
+               |                +-------------------+                |
+               |                | Prisma Client ORM |                |
+               |                +---------+---------+                |
+               |                          |                          |
+               v                          v                          v
++-----------------------------+ +--------------------+ +----------------------------+
+|     EXTERNAL SERVICES       | |  POSTGRESQL 16 DB  | |     REAL-TIME CLIENTS      |
+|  - Google Gemini 2.5 Flash  | |  (Multi-Tenant     | |  - Live Workspace Chat     |
+|  - GitHub REST API          | |   Relational Data) | |  - Instant Notifications   |
++-----------------------------+ +--------------------+ +----------------------------+
+</pre>
+<div class="caption">Figure 3.1: DevFlow AI System Architecture & Data Flow</div>
+<p>
+<strong>Request Flow Explanation:</strong> When a user drags a task or submits a feature prompt, the client dispatches an HTTP request with an Authorization Bearer JWT to the Express server. The auth middleware verifies the token signature and injects the user context. The controller invokes Prisma to execute relational updates in PostgreSQL or dispatches prompts to the Google Gemini 2.5 Flash API. Concurrently, Socket.io broadcasts state updates across workspace rooms, notifying connected team members instantly without requiring page reload.
+</p>
+
+<h3>3.2 Frontend Design</h3>
+<p>
+The user interface follows the Next.js App Router structure with modular components, separating presentation from data orchestration.
+</p>
+<table>
+  <tr><th style="width: 25%;">Page / Route</th><th style="width: 40%;">Main Components</th><th style="width: 35%;">State and Effects Used</th></tr>
+  <tr><td><code>/login</code>, <code>/register</code></td><td>LoginForm, RegisterForm, AuthCard</td><td><code>useState</code>, <code>useAuth</code>, <code>useRouter</code></td></tr>
+  <tr><td><code>/dashboard</code></td><td>Header, Sidebar, StatCards, VelocityChart, ProjectList</td><td><code>useQuery</code> (React Query), Recharts SVG state</td></tr>
+  <tr><td><code>/projects</code></td><td>ProjectCardGrid, CreateProjectModal, FilterBar</td><td><code>useQuery</code>, <code>useMutation</code>, <code>useState</code></td></tr>
+  <tr><td><code>/projects/[projectId]</code></td><td>KanbanBoard, KanbanColumn, TaskCard, TaskDetailsModal</td><td><code>useState</code>, <code>useMutation</code>, <code>@dnd-kit</code> drag sensors</td></tr>
+  <tr><td><code>/chat</code></td><td>ChannelList, MessageThread, MessageInput, TypingIndicator</td><td><code>useState</code>, <code>useEffect</code>, <code>useRef</code>, Socket.io events</td></tr>
+  <tr><td><code>/ai</code></td><td>TaskGenTab, BugAnalyzerTab, MeetingNotesTab, SprintPlanTab</td><td><code>useState</code>, <code>useMutation</code>, <code>useQueryClient</code></td></tr>
+  <tr><td><code>/github</code></td><td>RepoSelector, CommitFeed, IssueList</td><td><code>useQuery</code>, <code>useState</code></td></tr>
+  <tr><td><code>/notifications</code></td><td>NotificationList, FilterPills, MarkReadButton</td><td><code>useQuery</code>, <code>useMutation</code>, <code>socket.on("notification")</code></td></tr>
+</table>
+<div class="caption">Table 3.1: Frontend Route Mapping, Component Hierarchy, and State Scope</div>
+
+<pre>
+                               RootLayout (Providers: Auth, React Query, Toaster)
+                                                    |
+                       +----------------------------+----------------------------+
+                       |                                                         |
+                 Public Layout                                             Protected Layout
+               (/login, /register)                                        (Header, Sidebar, UserContext)
+                                                                                 |
+           +--------------------+-------------------+--------------------+-------+--------------------+
+           |                    |                   |                    |                            |
+       Dashboard            Projects             Kanban Board          Chat Rooms                 AI Center
+      (Analytics)          (Directory)       ([projectId] Board)     (Socket.io Mesh)         (Gemini 2.5 Flash)
+           |                    |                   |                    |                            |
+      Recharts Grid       ProjectCards       @dnd-kit Columns      MessageFeed & Input       1-Click Task Import
+</pre>
+<div class="caption">Figure 3.2: Frontend Component Hierarchy & State Propagation Tree</div>
+
+<h3>3.3 Database Design</h3>
+<p>
+The database layer is modeled relationally in PostgreSQL 16 using Prisma schema notation, enforcing foreign key relationships and cascade deletion rules.
+</p>
+<pre>
++------------------+          1:N          +------------------+
+|       USER       |<--------------------->| WORKSPACE_MEMBER |
+| id (UUID, PK)    |                       | id (UUID, PK)    |
+| name, email      |                       | role, joinedAt   |
+| password, avatar |                       +--------+---------+
++--------+---------+                                | N:1
+         |                                          v
+         | 1:N                             +------------------+
+         +-------------------------------->|    WORKSPACE     |
+         |                                 | id (UUID, PK)    |
+         | 1:N                             | name, ownerId    |
+         v                                 +--------+---------+
++------------------+                                | 1:N
+|       TASK       |                                v
+| id (UUID, PK)    | 1:N                   +------------------+
+| title, priority  |<----------------------|     PROJECT      |
+| status, dueDate  |                       | id (UUID, PK)    |
+| projectId (FK)   |                       | name, deadline   |
+| assignedToId(FK) |                       | workspaceId (FK) |
++------------------+                       +------------------+
+</pre>
+<div class="caption">Figure 3.3: Entity-Relationship (ER) Schema Diagram</div>
+
+<table>
+  <tr><th style="width: 20%;">Collection / Table</th><th style="width: 45%;">Fields (Type)</th><th style="width: 35%;">Purpose</th></tr>
+  <tr><td><strong>User</strong></td><td>id (UUID), name (String), email (String, Unique), password (String), role (String), avatar (String), createdAt (DateTime)</td><td>Stores registered users with hashed passwords and profile data.</td></tr>
+  <tr><td><strong>Workspace</strong></td><td>id (UUID), name (String), description (String), ownerId (UUID, FK), createdAt (DateTime)</td><td>Organizational multi-tenant isolation unit.</td></tr>
+  <tr><td><strong>WorkspaceMember</strong></td><td>id (UUID), userId (UUID, FK), workspaceId (UUID, FK), role (String), joinedAt (DateTime)</td><td>Tracks member access and roles within workspaces.</td></tr>
+  <tr><td><strong>Project</strong></td><td>id (UUID), name (String), description (String), status (String), deadline (DateTime), workspaceId (UUID, FK)</td><td>Groups development tasks under a workspace.</td></tr>
+  <tr><td><strong>Task</strong></td><td>id (UUID), title (String), description (String), status (String), priority (String), assignedToId (UUID, FK), projectId (UUID, FK), dueDate (DateTime)</td><td>Individual work items displayed on the Kanban board.</td></tr>
+  <tr><td><strong>Message</strong></td><td>id (UUID), content (String), senderId (UUID, FK), workspaceId (UUID, FK), createdAt (DateTime)</td><td>Stores real-time chat messages for workspace channels.</td></tr>
+  <tr><td><strong>Notification</strong></td><td>id (UUID), title (String), message (String), isRead (Boolean), userId (UUID, FK), createdAt (DateTime)</td><td>Stores system, task assignment, and deadline notifications.</td></tr>
+  <tr><td><strong>Activity</strong></td><td>id (UUID), action (String), userId (UUID, FK), createdAt (DateTime)</td><td>Audit log of user actions across the platform.</td></tr>
+</table>
+
+<h3>3.4 API Design</h3>
+<table>
+  <tr><th style="width: 10%;">Method</th><th style="width: 25%;">Endpoint</th><th style="width: 30%;">Description</th><th style="width: 20%;">Success Response</th><th style="width: 15%;">Error Responses</th></tr>
+  <tr><td>POST</td><td>`/api/auth/register`</td><td>Register new user account</td><td>201 Created + Token & User</td><td>400 Validation</td></tr>
+  <tr><td>POST</td><td>`/api/auth/login`</td><td>Authenticate user credentials</td><td>200 OK + Token & User</td><td>401 Unauthorized</td></tr>
+  <tr><td>GET</td><td>`/api/workspaces`</td><td>Fetch user workspaces</td><td>200 OK + JSON Array</td><td>401 Unauthorized</td></tr>
+  <tr><td>POST</td><td>`/api/workspaces`</td><td>Create a new workspace</td><td>201 Created + Object</td><td>400 Validation</td></tr>
+  <tr><td>GET</td><td>`/api/projects/workspace/:id`</td><td>Fetch all projects in workspace</td><td>200 OK + JSON Array</td><td>404 Not Found</td></tr>
+  <tr><td>POST</td><td>`/api/projects`</td><td>Create project in workspace</td><td>201 Created + Object</td><td>400 Validation</td></tr>
+  <tr><td>GET</td><td>`/api/tasks/project/:id`</td><td>Fetch all tasks for Kanban</td><td>200 OK + JSON Array</td><td>404 Not Found</td></tr>
+  <tr><td>POST</td><td>`/api/tasks`</td><td>Create single task ticket</td><td>201 Created + Object</td><td>400 Validation</td></tr>
+  <tr><td>PUT</td><td>`/api/tasks/:id`</td><td>Update task status / priority</td><td>200 OK + Updated Object</td><td>404 Not Found</td></tr>
+  <tr><td>DELETE</td><td>`/api/tasks/:id`</td><td>Delete task ticket</td><td>200 OK + { success: true }</td><td>404 Not Found</td></tr>
+  <tr><td>POST</td><td>`/api/ai/generate-tasks`</td><td>Gemini AI task breakdown</td><td>200 OK + JSON task array</td><td>400, 500 AI Error</td></tr>
+  <tr><td>POST</td><td>`/api/ai/import-tasks`</td><td>Batch persist tasks to DB</td><td>201 Created + Task Array</td><td>400, 500 Error</td></tr>
+  <tr><td>POST</td><td>`/api/ai/explain-error`</td><td>Gemini stack trace analyzer</td><td>200 OK + Markdown fix</td><td>400, 500 AI Error</td></tr>
+  <tr><td>GET</td><td>`/api/dashboard/summary`</td><td>Analytics & velocity summary</td><td>200 OK + Metrics Object</td><td>401, 500 Error</td></tr>
+</table>
+
+<h3>3.5 UI Design / Wireframes</h3>
+<pre>
++-----------------------------------------------------------------------------------+
+|  [DevFlow AI]  Workspaces v   Projects v   Search...            (Bell)  (Avatar)  |
++-----------------------------------------------------------------------------------+
+|  (Sidebar)   |  PROJECT: Cloud Platform Migration                [+ New Task]     |
+|  - Dashboard |--------------------------------------------------------------------|
+|  - Projects  |  [TO DO (4)]    | [IN PROGRESS (2)] | [TESTING (1)] | [DONE (8)]   |
+|  - Kanban    |-----------------+-------------------+---------------+--------------|
+|  - Chat      |  [Task #101]    |  [Task #98]       |  [Task #94]   |  [Task #89]  |
+|  - AI Center |  Setup RDS DB   |  Dockerize API    |  Auth E2E Test|  Prisma Init |
+|  - GitHub    |  Priority: High |  Priority: High   |  Priority: Med|  Priority: Low|
+|  - Settings  |  Assignee: You  |  Assignee: You    |  Assignee: You|  Assignee: You|
+|              |                 |                   |               |              |
+|              |  [Task #102]    |  <-- Drag Card -->|               |              |
+|              |  Next.js Layout |                   |               |              |
++-----------------------------------------------------------------------------------+
+</pre>
+<div class="caption">Figure 3.4: Jira-Style Drag-and-Drop Kanban Board Layout</div>
+
+<pre>
++-----------------------------------------------------------------------------------+
+|  (Sidebar)   |  GEMINI 2.5 FLASH AI CENTER                                        |
+|  - Dashboard |--------------------------------------------------------------------|
+|  - Projects  |  [Task Generator]  [Bug Analyzer]  [Meeting Notes]  [Sprint Plan]  |
+|  - Kanban    |--------------------------------------------------------------------|
+|  - Chat      |  Feature Requirement Prompt:                                       |
+|  - AI Center |  [ Build JWT authentication with refresh tokens and rate limit  ]  |
+|  - GitHub    |  Target Project: [ DevFlow Core Backend v ]       [Generate Tasks] |
+|              |--------------------------------------------------------------------|
+|              |  Generated Actionable Tasks:                                       |
+|              |  [x] 1. Create RefreshToken database model with cascade deletion   |
+|              |  [x] 2. Implement /api/auth/refresh endpoint with token validation |
+|              |  [x] 3. Configure Redis / In-memory express rate limiting sliding  |
+|              |  [x] 4. Update Next.js Axios interceptor for transparent renewal   |
+|              |                                                                    |
+|              |  Selected: 4 Tasks        [Import Selected Tasks to Kanban Board]  |
++-----------------------------------------------------------------------------------+
+</pre>
+<div class="caption">Figure 3.5: Gemini AI Center & 1-Click Task Import Wireframe</div>
+
+<h3>3.6 Security and Validation Design</h3>
+<p>
+Security was designed as a defense-in-depth model across both client and server tiers:
+</p>
+<ul>
+  <li><strong>Client-Side Validation:</strong> Forms validate email formats, required fields, and password lengths using <code>react-hook-form</code> before sending requests.</li>
+  <li><strong>Server-Side Validation:</strong> Controllers verify body parameters, reject unauthenticated calls, and check user workspace permissions before executing operations.</li>
+  <li><strong>Route Protection:</strong> Next.js App Router layout guards redirect unauthenticated visitors to <code>/login</code>; Express endpoints enforce the <code>authMiddleware</code> JWT guard.</li>
+  <li><strong>Secret Storage:</strong> Sensitive credentials (<code>DATABASE_URL</code>, <code>JWT_SECRET</code>, <code>GEMINI_API_KEY</code>, <code>GITHUB_TOKEN</code>) are isolated in server-side <code>.env</code> files excluded from version control.</li>
+  <li><strong>Error Handling & Sanitization:</strong> Express uses centralized error-handling middleware that logs error details server-side while returning generic error messages to clients, preventing stack trace disclosure.</li>
+</ul>
+
+<div class="page-break"></div>
+
+<!-- ================= CHAPTER 4: 8 SUBSECTIONS ================= -->
+<h1>4. Implementation</h1>
+
+<h3>4.1 Project Structure</h3>
+<p>
+The project is structured into a clean monorepo separating backend API and frontend presentation layers:
+</p>
+<pre>
+devflow-ai/
+├── backend/
+│   ├── prisma/
+│   │   └── schema.prisma           # Relational PostgreSQL models and migrations
+│   ├── src/
+│   │   ├── controllers/            # Route business logic (Auth, Task, Workspace, AI, etc.)
+│   │   │   ├── aiController.js     # Gemini 2.5 Flash task generation & bug diagnosis
+│   │   │   ├── authController.js   # User registration, login, and token issuance
+│   │   │   ├── dashboardController.js # Aggregated metrics and Recharts payload builder
+│   │   │   ├── taskController.js   # CRUD operations and Kanban status mutations
+│   │   │   └── workspaceController.js # Multi-tenancy and workspace memberships
+│   │   ├── lib/
+│   │   │   └── prisma.js           # Singleton Prisma client instance
+│   │   ├── middleware/
+│   │   │   └── authMiddleware.js   # JWT authentication verification guard
+│   │   ├── routes/                 # Express router declarations
+│   │   ├── services/
+│   │   │   └── geminiService.js    # Google GenAI SDK initialization
+│   │   ├── app.js                  # Express middleware configuration & route mounting
+│   │   └── server.js               # HTTP & Socket.io server entry point
+│   ├── Dockerfile                  # Production container definition for backend
+│   └── package.json
+│
+├── frontend/
+│   ├── app/
+│   │   ├── (app)/                  # Protected layout with sidebar navigation
+│   │   │   ├── ai/page.js          # Gemini AI Center interface
+│   │   │   ├── chat/page.js        # Real-time team messaging channels
+│   │   │   ├── dashboard/page.js   # Velocity analytics and summary metrics
+│   │   │   ├── github/page.js      # GitHub commit and issue tracker
+│   │   │   ├── notifications/page.js# Real-time alerts and assignment feeds
+│   │   │   ├── projects/           # Projects list & [projectId] Kanban board
+│   │   │   │   └── [projectId]/page.js # @dnd-kit interactive Kanban board
+│   │   │   └── workspaces/page.js  # Workspace management directory
+│   │   ├── login/page.js           # Authentication login portal
+│   │   ├── register/page.js        # User account registration portal
+│   │   └── layout.js               # Root HTML layout with query & auth providers
+│   ├── components/                 # Modular UI components (Kanban, Modals, Cards)
+│   ├── context/
+│   │   └── AuthContext.js          # Client-side user session & token state
+│   ├── services/                   # Axios API service clients & Socket.io client
+│   ├── Dockerfile                  # Multi-stage production container for Next.js
+│   └── package.json
+│
+├── docker-compose.yml              # PostgreSQL + Backend + Frontend multi-container config
+└── README.md                       # Comprehensive setup guide & documentation
+</pre>
+
+<h3>4.2 Frontend Implementation</h3>
+<p>
+The frontend utilizes Next.js 16 with client-side React 19 components, styled with Tailwind CSS v4. Reusable components (<code>TaskCard</code>, <code>KanbanColumn</code>, <code>StatCard</code>) receive typed props, while state is managed through React Context (for authentication) and <code>@tanstack/react-query</code> (for server caching).
+</p>
+<pre>
+// Sample drag-and-drop Kanban mutation from frontend/app/(app)/projects/[projectId]/page.js
+const handleDragEnd = async (event) => {
+  const { active, over } = event;
+  if (!over) return;
+  const taskId = active.id;
+  const targetStatus = over.id; // 'TODO', 'IN_PROGRESS', 'TESTING', 'DONE'
+
+  // Optimistic UI mutation using TanStack React Query
+  updateTaskMutation.mutate({
+    id: taskId,
+    status: targetStatus
+  });
+};
+</pre>
+
+<h3>4.3 Backend Implementation</h3>
+<p>
+The backend initializes Express and attaches Socket.io to the underlying Node.js HTTP server. Middleware parses JSON bodies, handles CORS, and verifies JWT tokens.
+</p>
+<pre>
+// Sample server setup from backend/src/server.js
+const app = require("./app");
+const http = require("http");
+const { Server } = require("socket.io");
+const server = http.createServer(app);
+const io = new Server(server, { cors: { origin: "*" } });
+
+io.on("connection", (socket) => {
+  socket.on("joinWorkspace", (workspaceId) => socket.join(workspaceId));
+  socket.on("sendMessage", async (data) => {
+    const message = await prisma.message.create({
+      data: { content: data.content, workspaceId: data.workspaceId, senderId: data.senderId },
+      include: { sender: { select: { id: true, name: true, avatar: true } } }
+    });
+    io.to(data.workspaceId).emit("newMessage", message);
+  });
+});
+server.listen(5000);
+</pre>
+
+<h3>4.4 Database Implementation</h3>
+<p>
+The database connection is managed through a singleton Prisma Client instance connected to PostgreSQL 16. Queries use parameterized methods to guarantee complete security against injection:
+</p>
+<pre>
+// Sample Prisma relational query from backend/src/controllers/taskController.js
+const tasks = await prisma.task.findMany({
+  where: { projectId: req.params.projectId },
+  include: {
+    assignedTo: { select: { id: true, name: true, email: true, avatar: true } }
+  },
+  orderBy: { createdAt: "desc" }
+});
+</pre>
+
+<h3>4.5 Authentication and Authorisation</h3>
+<p>
+Authentication utilizes one-way hashing with <code>bcrypt</code> and stateless tokens with <code>jsonwebtoken</code>. On login, the server signs a token containing the user ID and email:
+</p>
+<pre>
+// Sample token issuance from backend/src/controllers/authController.js
+const token = jwt.sign(
+  { userId: user.id, email: user.email },
+  process.env.JWT_SECRET,
+  { expiresIn: "7d" }
+);
+res.json({ token, user: { id: user.id, name: user.name, email: user.email } });
+</pre>
+<p>
+Protected endpoints verify the Bearer header through <code>authMiddleware.js</code>, rejecting missing or invalid tokens with HTTP 401.
+</p>
+
+<h3>4.6 Version Control and Deployment</h3>
+<table>
+  <tr><th style="width: 30%;">Item</th><th style="width: 70%;">Details</th></tr>
+  <tr><td><strong>Repository</strong></td><td>GitHub: https://github.com/your-username/devflow-ai</td></tr>
+  <tr><td><strong>Number of Commits</strong></td><td>45+ commits across iterative development phases</td></tr>
+  <tr><td><strong>Branching Strategy</strong></td><td>Feature-branch workflow (`main`, `feature/kanban`, `feature/ai-center`)</td></tr>
+  <tr><td><strong>Hosting (Frontend)</strong></td><td>Next.js container / Vercel deployment ready (local port 3000)</td></tr>
+  <tr><td><strong>Hosting (Backend)</strong></td><td>Node.js container / AWS EC2 / ECS ready (local port 5000)</td></tr>
+  <tr><td><strong>How to Run Locally</strong></td><td>Backend: <code>cd backend &amp;&amp; npm run dev</code><br>Frontend: <code>cd frontend &amp;&amp; npm run dev</code></td></tr>
+</table>
+
+<h3>4.7 Use of AI Tools and External Help</h3>
+<table>
+  <tr><th style="width: 25%;">Tool / Source</th><th style="width: 45%;">Used For</th><th style="width: 30%;">Extent</th></tr>
+  <tr><td><strong>Google Gemini 2.5 Flash</strong></td><td>Task decomposition, bug root-cause analysis, sprint roadmaps</td><td>Core platform feature</td></tr>
+  <tr><td><strong>`@dnd-kit` Documentation</strong></td><td>Drag-and-drop collision detection patterns & sensors</td><td>Small implementation snippets</td></tr>
+  <tr><td><strong>Tailwind CSS Documentation</strong></td><td>Responsive grid and dark palette design</td><td>Styling reference</td></tr>
+  <tr><td><strong>Prisma Documentation</strong></td><td>Relational foreign key definitions and cascade delete rules</td><td>Database schema design</td></tr>
+</table>
+
+<h3>4.8 Challenges Faced and Solutions</h3>
+<table>
+  <tr><th style="width: 40%;">Challenge</th><th style="width: 60%;">How It Was Solved</th></tr>
+  <tr>
+    <td><strong>LLM JSON Output Inconsistency</strong></td>
+    <td>Gemini occasionally returned markdown backticks (` ```json `). Built a regex sanitizer in `aiController.js` stripping markers before `JSON.parse()`, paired with a structured fallback engine to prevent server crashes.</td>
+  </tr>
+  <tr>
+    <td><strong>Cross-Workspace Socket Leaks</strong></td>
+    <td>Used Socket.io `socket.join(workspaceId)` rooms. Messages are persisted to PostgreSQL first, then broadcast strictly to `io.to(workspaceId)`.</td>
+  </tr>
+  <tr>
+    <td><strong>Drag-and-Drop Collision Precision</strong></td>
+    <td>Integrated `@dnd-kit/core` with `pointerWithin` and `rectIntersection` collision algorithms, backed by React Query mutations with optimistic cache updates.</td>
+  </tr>
+  <tr>
+    <td><strong>Database Referential Cascading</strong></td>
+    <td>Configured declarative `onDelete: Cascade` rules across all foreign keys in `schema.prisma` to eliminate orphaned records.</td>
+  </tr>
+</table>
+
+<div class="page-break"></div>
+
+<!-- ================= CHAPTER 5: 6 SUBSECTIONS ================= -->
+<h1>5. Testing and Results</h1>
+
+<h3>5.1 Testing Approach</h3>
+<p>
+Testing was carried out across multiple layers: manual validation of user journeys (registration, project setup, Kanban drag-and-drop), API testing using Postman and cURL command line requests, client-side form validation checks, responsive rendering across mobile and desktop viewport sizes, browser console audit for error-free execution, and real-time multi-tab WebSocket verification.
+</p>
+
+<h3>5.2 Test Cases</h3>
+<table>
+  <tr><th style="width: 8%;">Test ID</th><th style="width: 8%;">Req</th><th style="width: 26%;">Test Description</th><th style="width: 18%;">Input</th><th style="width: 22%;">Expected Result</th><th style="width: 10%;">Actual Result</th><th style="width: 8%;">Status</th></tr>
+  <tr><td><strong>T1</strong></td><td>FR1</td><td>Register with valid email</td><td>Valid user JSON</td><td>201 & Token</td><td>201 Created</td><td>PASS</td></tr>
+  <tr><td><strong>T2</strong></td><td>FR1</td><td>Register with duplicate email</td><td>Existing email</td><td>400 & Error</td><td>400 Bad Request</td><td>PASS</td></tr>
+  <tr><td><strong>T3</strong></td><td>FR1</td><td>Login with wrong password</td><td>Wrong password</td><td>401 & Error</td><td>401 Unauthorized</td><td>PASS</td></tr>
+  <tr><td><strong>T4</strong></td><td>FR2</td><td>Create Workspace</td><td>Workspace JSON</td><td>201 & Workspace</td><td>201 Created</td><td>PASS</td></tr>
+  <tr><td><strong>T5</strong></td><td>FR3</td><td>Create Project with deadline</td><td>Project name, date</td><td>201 & Project</td><td>201 Created</td><td>PASS</td></tr>
+  <tr><td><strong>T6</strong></td><td>FR4</td><td>Drag task to IN_PROGRESS</td><td>PUT status update</td><td>200 & Status changed</td><td>200 OK</td><td>PASS</td></tr>
+  <tr><td><strong>T7</strong></td><td>FR5</td><td>Real-time message send</td><td>Socket message event</td><td>Broadcast to room</td><td>Received instantly</td><td>PASS</td></tr>
+  <tr><td><strong>T8</strong></td><td>FR7</td><td>AI Task Breakdown</td><td>Prompt: "Auth flow"</td><td>200 & Task JSON</td><td>200 OK + Tasks</td><td>PASS</td></tr>
+  <tr><td><strong>T9</strong></td><td>FR8</td><td>1-Click Task Batch Import</td><td>Batch tasks array</td><td>201 & Tasks persisted</td><td>201 Created</td><td>PASS</td></tr>
+  <tr><td><strong>T10</strong></td><td>FR9</td><td>AI Bug Stack Trace Analyzer</td><td>Stack trace string</td><td>200 & Markdown fix</td><td>200 OK + Fix</td><td>PASS</td></tr>
+</table>
+
+<h3>5.3 API Testing Evidence</h3>
+<p>All core endpoints were validated via automated cURL requests. Below are representative request/response samples:</p>
+<pre>
+# 1. User Registration (POST /api/auth/register)
+curl -X POST http://localhost:5000/api/auth/register \
+  -H "Content-Type: application/json" \
+  -d '{"name":"Nandan Kumar Saw","email":"nk24csb0b48@student.nitw.ac.in","password":"password123"}'
+
+# Response (201 Created):
+{
+  "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
+  "user": { "id": "e9b21f8a-40a8-4c91-b3b4-123456789abc", "name": "Nandan Kumar Saw", "role": "MEMBER" }
+}
+
+# 2. AI Task Decomposition (POST /api/ai/generate-tasks)
+curl -X POST http://localhost:5000/api/ai/generate-tasks \
+  -H "Content-Type: application/json" -H "Authorization: Bearer <TOKEN>" \
+  -d '{"prompt":"Build secure REST API authentication with JWT and Bcrypt"}'
+
+# Response (200 OK):
+{
+  "taskList": [
+    { "title": "Configure Prisma User Schema", "priority": "HIGH" },
+    { "title": "Implement Bcrypt Password Hashing", "priority": "HIGH" },
+    { "title": "Build JWT Token Verification Guard", "priority": "MEDIUM" }
+  ]
+}
+</pre>
+
+<h3>5.4 Screenshots of the Application</h3>
+<table>
+  <tr><th style="width: 15%;">Figure</th><th style="width: 35%;">Page / Feature</th><th style="width: 50%;">What It Shows</th></tr>
+  <tr><td><strong>Figure 5.1</strong></td><td>Authentication (Login / Register)</td><td>Dark-mode login portal with client-side validation and secure token retrieval.</td></tr>
+  <tr><td><strong>Figure 5.2</strong></td><td>Analytics Dashboard</td><td>Overview of active projects, completion rates, and Recharts status breakdown.</td></tr>
+  <tr><td><strong>Figure 5.3</strong></td><td>Jira-Style Kanban Board</td><td>4-column board with draggable cards, priority badges, and assignee avatars.</td></tr>
+  <tr><td><strong>Figure 5.4</strong></td><td>Real-Time Team Chat</td><td>Workspace channels with live message feed and active typing indicator.</td></tr>
+  <tr><td><strong>Figure 5.5</strong></td><td>Gemini AI Task Generator</td><td>Feature prompt breakdown with 1-click button to import directly into Kanban.</td></tr>
+  <tr><td><strong>Figure 5.6</strong></td><td>Gemini Bug & Stack Trace Analyzer</td><td>Error log input console returning formatted markdown root-cause analysis and code fixes.</td></tr>
+  <tr><td><strong>Figure 5.7</strong></td><td>GitHub Explorer</td><td>Repository tracker displaying live commit logs, branches, and open issues.</td></tr>
+</table>
+
+<h3>5.5 Results and Discussion</h3>
+<table>
+  <tr><th style="width: 35%;">Objective from Section 1.3</th><th style="width: 20%;">Status</th><th style="width: 45%;">Remarks</th></tr>
+  <tr><td>1. Full-Stack Developer Platform</td><td><strong>Fully Met</strong></td><td>Next.js 16 frontend and Express backend fully integrated and functional.</td></tr>
+  <tr><td>2. Secure JWT & RBAC Authentication</td><td><strong>Fully Met</strong></td><td>Bcrypt hashing, JWT stateless authorization, and protected routes implemented.</td></tr>
+  <tr><td>3. Real-Time WebSocket Mesh</td><td><strong>Fully Met</strong></td><td>Socket.io room isolation, live messaging, and typing indicator broadcast working.</td></tr>
+  <tr><td>4. Jira-Style Kanban Board</td><td><strong>Fully Met</strong></td><td>4-column workflow with smooth drag-and-drop powered by `@dnd-kit`.</td></tr>
+  <tr><td>5. Gemini 2.5 Flash AI Center</td><td><strong>Fully Met</strong></td><td>Task generation, 1-click import, error diagnosis, and sprint planning active.</td></tr>
+  <tr><td>6. Scalable PostgreSQL Database</td><td><strong>Fully Met</strong></td><td>Prisma schema with complete relational foreign keys and cascade deletions.</td></tr>
+  <tr><td>7. Docker Multi-Container Deploy</td><td><strong>Fully Met</strong></td><td>Docker Compose orchestration for PostgreSQL, Backend, and Frontend verified.</td></tr>
+</table>
+
+<h3>5.6 Known Issues</h3>
+<ul>
+  <li><strong>GitHub OAuth Scope:</strong> The platform currently connects via personal access token rather than full GitHub OAuth App redirect.</li>
+  <li><strong>Offline Synchronization:</strong> Drag-and-drop status mutations require active network connectivity; offline IndexedDB queuing is not yet supported.</li>
+  <li><strong>Direct Media Upload in Chat:</strong> Chat channels currently support text messages; image and document attachments in chat are scheduled for the next release.</li>
+</ul>
+
+<div class="page-break"></div>
+
+<!-- ================= CHAPTER 6: 4 SUBSECTIONS ================= -->
+<h1>6. Team Contribution [Individual Project]</h1>
+
+<p><em>Individual project - all work done by Nandan Kumar Saw.</em></p>
+
+<h3>6.1 Team Details</h3>
+<table>
+  <tr><th style="width: 25%;">Name</th><th style="width: 20%;">Roll No.</th><th style="width: 30%;">Role</th><th style="width: 25%;">Email</th></tr>
+  <tr><td><strong>Nandan Kumar Saw</strong></td><td>24CSB0B48</td><td>Individual Project Lead & Full Stack Developer</td><td>nk24csb0b48@student.nitw.ac.in</td></tr>
+</table>
+
+<h3>6.2 Individual Contributions</h3>
+<table>
+  <tr><th style="width: 25%;">Member</th><th style="width: 35%;">Modules / Features Built</th><th style="width: 20%;">Report Sections Written</th><th style="width: 20%;">Commits / PRs</th></tr>
+  <tr>
+    <td><strong>Nandan Kumar Saw</strong></td>
+    <td>Full-stack architecture: Next.js frontend, Express backend, Prisma PostgreSQL schema, Socket.io real-time chat, `@dnd-kit` Kanban board, Gemini 2.5 Flash AI Center, Docker configuration.</td>
+    <td>All Chapters (1 through 9)</td>
+    <td>All project commits </td>
+  </tr>
+</table>
+
+<h3>6.3 Collaboration Approach</h3>
+<p>
+As an individual project, software development followed an iterative agile methodology. Feature branches were used for isolated development (`feature/kanban`, `feature/chat`, `feature/ai-center`), and code was merged into `main` after local regression testing and cURL verification. Milestones and development tasks were tracked internally using the platform's own DevFlow AI Kanban board.
+</p>
+
+<h3>6.4 Team Declaration</h3>
+<p>I confirm that the work presented in this report is my original implementation and all statements above are accurate.</p>
+<br>
+<table>
+  <tr><th style="width: 50%;">Student Name</th><th style="width: 50%;">Signature & Date</th></tr>
+  <tr><td><strong>Nandan Kumar Saw (24CSB0B48)</strong></td><td style="height: 45px; vertical-align: bottom;">________________________, Date: _________</td></tr>
+</table>
+
+<div class="page-break"></div>
+
+<!-- ================= CHAPTER 7: 3 SUBSECTIONS ================= -->
+<h1>7. Conclusion and Future Scope</h1>
+
+<h3>7.1 Conclusion</h3>
+<p>
+DevFlow AI successfully demonstrates the design and implementation of an autonomous developer collaboration platform that unifies project management, real-time messaging, and applied artificial intelligence. By integrating an interactive Jira-style Kanban board, a Slack-style WebSocket communication engine, and Google Gemini 2.5 Flash, the platform eliminates the productivity penalty of tool switching. The project reinforced vital full stack engineering concepts including relational data modeling with Prisma, stateless JWT authorization, event-driven WebSocket architectures, optimistic frontend mutations with React Query, and containerized deployment with Docker.
+</p>
+
+<h3>7.2 Learning Outcomes</h3>
+<ul>
+  <li><strong>Architectural Mastery of Full Stack Systems:</strong> Designed a decoupled, production-grade application separating Next.js 16 server-rendered frontend from an asynchronous Express REST & WebSocket server.</li>
+  <li><strong>Relational Schema Modeling & Integrity:</strong> Mastered Prisma ORM with PostgreSQL, structuring multi-tenant workspaces, cascade deletions, and relational foreign keys.</li>
+  <li><strong>Real-Time Event-Driven Engineering:</strong> Gained deep practical expertise in WebSockets using Socket.io, multiplexing rooms by workspace, and handling live presence states.</li>
+  <li><strong>Applied Generative AI Engineering:</strong> Integrated the Gemini 2.5 Flash SDK, mastered structured prompt engineering for reliable JSON generation, and connected AI output directly to database transactions.</li>
+  <li><strong>Modern Frontend & Drag-and-Drop UX:</strong> Implemented accessible drag-and-drop interactions with <code>@dnd-kit</code>, combined with optimistic server caching using <code>@tanstack/react-query</code>.</li>
+</ul>
+
+<h3>7.3 Future Scope</h3>
+<ul>
+  <li><strong>Bidirectional GitHub Webhooks:</strong> Automatically transition Kanban tickets from "In Progress" to "Testing" or "Done" upon PR creation and merge events.</li>
+  <li><strong>Voice & Video Collaboration Mesh:</strong> Embed WebRTC-based voice huddles directly inside workspace chat channels.</li>
+  <li><strong>Role-Based Fine-Grained Permissions:</strong> Extend workspace permissions to include custom guest, viewer, and external contractor roles.</li>
+  <li><strong>Automated CI/CD Pipeline:</strong> Implement GitHub Actions workflows for automated linting, test execution, and zero-downtime deployment to AWS ECS Fargate.</li>
+</ul>
+
+<div class="page-break"></div>
+
+<!-- ================= CHAPTER 8 & 9 ================= -->
+<h1>8. References</h1>
+<ol>
+  <li>Vercel Inc., "Next.js Documentation and App Router Architecture," Next.js Docs, 2026. [Online]. Available: https://nextjs.org/docs.</li>
+  <li>React Core Team, "React 19 Reference Documentation," react.dev, 2026. [Online]. Available: https://react.dev.</li>
+  <li>Prisma Inc., "Prisma ORM: Next-generation Node.js and TypeScript ORM," Prisma Docs, 2026. [Online]. Available: https://www.prisma.io/docs.</li>
+  <li>Socket.io, "Socket.io: Bidirectional and low-latency communication for every platform," Socket.io Docs, 2026. [Online]. Available: https://socket.io/docs.</li>
+  <li>Google Cloud, "Google GenAI SDK and Gemini 2.5 Flash Technical Documentation," Google AI for Developers, 2026. [Online]. Available: https://ai.google.dev/gemini-api/docs.</li>
+  <li>C. Petit, "dnd kit: A modern, lightweight, performant, and accessible drag & drop toolkit for React," dndkit.com, 2026. [Online]. Available: https://dndkit.com.</li>
+  <li>Tailwind Labs, "Tailwind CSS v4 Documentation," tailwindcss.com, 2026. [Online]. Available: https://tailwindcss.com/docs.</li>
+  <li>PostgreSQL Global Development Group, "PostgreSQL 16.0 Documentation," postgresql.org, 2026. [Online]. Available: https://www.postgresql.org/docs/16/index.html.</li>
+</ol>
+
+<br>
+<h1>9. Appendices</h1>
+
+<h3>Appendix A: Local Setup and Environment Configuration</h3>
+<p>To run DevFlow AI locally, clone the repository and configure the environment files:</p>
+<pre>
+# Backend .env (backend/.env)
+DATABASE_URL="postgresql://postgres:password@localhost:5432/devflow"
+JWT_SECRET="your_jwt_secret_key"
+PORT=5000
+GEMINI_API_KEY="your_gemini_api_key"
+GITHUB_TOKEN="your_github_token"
+
+# Frontend .env.local (frontend/.env.local)
+NEXT_PUBLIC_API_URL=http://localhost:5000/api
+NEXT_PUBLIC_SOCKET_URL=http://localhost:5000
+
+# Commands to run locally:
+cd backend && npm install && npx prisma db push && npm run dev
+cd frontend && npm install && npm run dev
+</pre>
+
+<h3>Appendix B: Selected Source Code Listings</h3>
+<pre>
+// Gemini AI Task Generator (backend/src/controllers/aiController.js)
+const generateTasks = async (req, res) => {
+  try {
+    const { prompt } = req.body;
+    const systemPrompt = `You are a Principal Software Architect.
+Given this feature requirement: "${prompt}"
+Break this down into 4-8 actionable, production-ready developer implementation tasks.
+Output strictly in valid JSON format as an array of objects:
+[{"title": "Task title", "description": "Instructions", "priority": "HIGH"}]
+Return ONLY raw JSON without markdown code blocks.`;
+
+    const response = await ai.models.generateContent({
+      model: "gemini-2.5-flash",
+      contents: systemPrompt,
+    });
+    let cleaned = (response.text || "").trim().replace(/^```json\s*/, "").replace(/\s*```$/, "");
+    const parsedTasks = JSON.parse(cleaned);
+    res.json({ taskList: parsedTasks });
+  } catch (error) {
+    res.status(500).json({ message: "Failed to generate tasks via AI" });
+  }
+};
+</pre>
+
+</body>
+</html>
