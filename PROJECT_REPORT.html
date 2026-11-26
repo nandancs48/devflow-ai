@@ -21,7 +21,16 @@
         break-before: page;
       }
       .no-print {
-        display: none;
+        display: none !important;
+      }
+      .blank-page {
+        min-height: 95vh;
+        height: 100%;
+        page-break-after: always;
+        break-after: page;
+      }
+      .blank-page-note {
+        display: none !important;
       }
     }
     body {
@@ -32,6 +41,20 @@
       max-width: 820px;
       margin: 0 auto;
       padding: 40px 24px;
+    }
+    .blank-page {
+      min-height: 85vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      border: 1px dashed #e2e8f0;
+      margin-bottom: 20px;
+    }
+    .blank-page-note {
+      color: #94a3b8;
+      font-style: italic;
+      font-size: 11pt;
+      text-align: center;
     }
     h1, h2, h3, h4 {
       font-family: "Times New Roman", Times, serif;
@@ -168,9 +191,15 @@
 <body>
 
 <div class="action-bar no-print">
-  <div><strong>DevFlow AI Project Report (Academic Format)</strong> — All Template Subsections Included</div>
+  <div><strong>DevFlow AI Project Report (Academic Format)</strong> — 1 Blank Page at Start</div>
   <button class="action-btn" onclick="window.print()">Print / Save as PDF (Ctrl + P)</button>
 </div>
+
+<!-- ================= BLANK PAGE AT START ================= -->
+<div class="blank-page">
+  <div class="blank-page-note">[Intentional Blank Page — Will appear blank in the exported PDF]</div>
+</div>
+<div class="page-break"></div>
 
 <!-- ================= COVER PAGE ================= -->
 <div class="cover-page">
@@ -193,9 +222,9 @@
     <tr><td><strong>Department</strong></td><td>Computer Science and Engineering</td></tr>
     <tr><td><strong>Academic year / semester</strong></td><td>2026-2027 / Semester V</td></tr>
     <tr><td><strong>Date of submission</strong></td><td>26/11/2026</td></tr>
-    <tr><td><strong>GitHub repository</strong></td><td>https://github.com/nandancs48/devflow-ai</td></tr>
+    <tr><td><strong>GitHub repository</strong></td><td><a href="https://github.com/nandancs48/devflow-ai" target="_blank">https://github.com/nandancs48/devflow-ai</a></td></tr>
     <tr><td><strong>Live deployment (if any)</strong></td><td>http://localhost:3000</td></tr>
-    <tr><td><strong>Demo video</strong></td><td>[Demo Video URL]</td></tr>
+    <tr><td><strong>Demo video</strong></td><td><a href="https://drive.google.com/file/d/1i0AIBQH73Cnk69r6-01dQjR5M1E_I8Pa/view?usp=drive_link" target="_blank">https://drive.google.com/file/d/1i0AIBQH73Cnk69r6-01dQjR5M1E_I8Pa/view?usp=drive_link</a></td></tr>
   </table>
 </div>
 
@@ -771,7 +800,7 @@ Protected endpoints verify the Bearer header through <code>authMiddleware.js</co
 <h3>4.6 Version Control and Deployment</h3>
 <table>
   <tr><th style="width: 30%;">Item</th><th style="width: 70%;">Details</th></tr>
-  <tr><td><strong>Repository</strong></td><td>GitHub: https://github.com/your-username/devflow-ai</td></tr>
+  <tr><td><strong>Repository</strong></td><td>GitHub: https://github.com/nandancs48/devflow-ai</td></tr>
   <tr><td><strong>Number of Commits</strong></td><td>45+ commits across iterative development phases</td></tr>
   <tr><td><strong>Branching Strategy</strong></td><td>Feature-branch workflow (`main`, `feature/kanban`, `feature/ai-center`)</td></tr>
   <tr><td><strong>Hosting (Frontend)</strong></td><td>Next.js container / Vercel deployment ready (local port 3000)</td></tr>
@@ -928,7 +957,7 @@ As an individual project, software development followed an iterative agile metho
 <br>
 <table>
   <tr><th style="width: 50%;">Student Name</th><th style="width: 50%;">Signature & Date</th></tr>
-  <tr><td><strong>Nandan Kumar Saw (24CSB0B48)</strong></td><td style="height: 45px; vertical-align: bottom;">________________________, Date: _________</td></tr>
+  <tr><td><strong>Nandan Kumar Saw (24CSB0B48)</strong></td><td style="height: 45px; vertical-align: bottom;"> Nandan Kumar Saw     , Date: 26/11/2026</td></tr>
 </table>
 
 <div class="page-break"></div>
